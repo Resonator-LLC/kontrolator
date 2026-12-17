@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (C) 2026 Resonator LLC and contributors.
+App(
+    appid="kontrolator_bridge",
+    name="kontrolator",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="kontrolator_app",
+    sources=["*.c", "!advprobe.c"],
+    stack_size=4 * 1024,
+    fap_category="Bluetooth",
+    fap_description="kontrolator bridge: phone over BLE in, USB keyboard+mouse out",
+    fap_version="0.1",
+    fap_author="Rafael",
+    fap_icon="kontrolator_10px.png",
+)
+
+App(
+    appid="kontrolator_advprobe",
+    name="kontrolator adv probe",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="kontrolator_advprobe_app",
+    stack_size=4 * 1024,
+    sources=["advprobe.c", "bridge_profile.c"],
+    fap_category="Bluetooth",
+    fap_description="BLE advertising diagnostic for the kontrolator bridge",
+    fap_version="0.1",
+    fap_author="Rafael",
+    fap_icon="kontrolator_10px.png",
+)

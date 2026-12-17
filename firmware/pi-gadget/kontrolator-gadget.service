@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (C) 2026 Resonator LLC and contributors.
+[Unit]
+Description=kontrolator USB HID gadget (configfs)
+After=sys-kernel-config.mount
+Before=kontrolator-gadgetd.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/bin/kontrolator-gadget.sh
+# Boot progress on the panel: USB gadget created.
+ExecStartPost=-/usr/bin/python3 /usr/local/bin/kontrolator_splash.py /opt/kontrolator/splash-usb.bin
+ExecStop=/usr/local/bin/kontrolator-gadget.sh down
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,65 @@
+name: Tentacle image
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['tentacle-v*']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install ARM emulation for pi-gen
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qemu-user qemu-user-binfmt
+      - name: Build and verify the Raspberry Pi image
+        working-directory: firmware/pi-image
+        run: |
+          version="test-${GITHUB_SHA:0:12}"
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            version="${GITHUB_REF_NAME#tentacle-v}"
+            [[ -n "$version" ]] || exit 1
+          fi
+          ./build.sh "$version"
+          cd .build/pi-gen/deploy
+          sha256sum -c "kontrolator-tentacle-$version.img.xz.sha256"
+          mkdir "$RUNNER_TEMP/images"
+          cp "kontrolator-tentacle-$version.img.xz"{,.sha256} "$RUNNER_TEMP/images/"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: tentacle-image
+          path: ${{ runner.temp }}/images/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/tentacle-v')
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: tentacle-image
+          path: images
+      - name: Publish image and checksum
+        working-directory: images
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          image="kontrolator-tentacle-${GITHUB_REF_NAME#tentacle-v}.img.xz"
+          sha256sum -c "$image.sha256"
+          gh release create "$GITHUB_REF_NAME" "$image" "$image.sha256" \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --latest=false \
+            --title "Kontrolator Tentacle ${GITHUB_REF_NAME#tentacle-}" \
+            --notes "Raspberry Pi Zero 2 W. Download both files, run \`sha256sum -c $image.sha256\`, then write the .img.xz to a microSD card using Raspberry Pi Imager."

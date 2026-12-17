@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug builds install alongside the Play app (applicationIdSuffix ".debug"),
+     so the launcher shows two identical icons. Name this one, or somebody taps
+     the wrong app and reports a bug against the wrong build. -->
+<resources>
+    <string name="app_name">kontrolator dbg</string>
+</resources>

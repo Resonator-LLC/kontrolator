@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (C) 2026 Resonator LLC and contributors.
+[Unit]
+Description=kontrolator first boot: generate this unit's access code
+After=local-fs.target
+Before=kontrolator-gadgetd.service
+ConditionPathExists=!/opt/kontrolator/passkey
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/bin/kontrolator-firstboot.sh
+
+[Install]
+WantedBy=multi-user.target

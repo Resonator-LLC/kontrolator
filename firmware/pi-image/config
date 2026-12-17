@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (C) 2026 Resonator LLC and contributors.
+# pi-gen configuration for the kontrolator tentacle image.
+#
+# Built from the arm64 branch: 64-bit Raspberry Pi OS, which the Zero 2 W runs
+# and which matches the configuration we have tested. A 32-bit build would also
+# run on the older Zero W and is a deliberate follow-up, not an oversight.
+IMG_NAME='kontrolator-tentacle'
+RELEASE=trixie
+TARGET_HOSTNAME='tentacle'
+
+# NO PASSWORD IS SET, on purpose. pi-gen always creates the first account, but
+# with no password it is created --disabled-login: the account exists and cannot
+# be logged into. That is what we want for an appliance driven over Bluetooth,
+# and it avoids shipping known credentials, which is the thing Raspberry Pi
+# removed default logins to prevent.
+#
+# Setting DISABLE_FIRST_BOOT_USER_RENAME would REQUIRE a password to be baked
+# in, which is precisely the antipattern, so it is deliberately not set.
+FIRST_USER_NAME=pi
+ENABLE_SSH=0
+
+# Anyone who wants shell access sets a user, a password or key, and a network in
+# Raspberry Pi Imager's customisation; this image leaves that path working
+# rather than fighting it.
+DEPLOY_COMPRESSION=xz
+COMPRESSION_LEVEL=6

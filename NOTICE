@@ -1,0 +1,11 @@
+kontrolator
+Copyright 2026 Resonator LLC and contributors
+
+"kontrolator", "tentacle", "pilotator", "Resonator" and the kontrolator
+logos are trademarks of Resonator LLC. See TRADEMARKS.md for the brand
+policy and COPYING.md for the scope of the software license.
+
+The Flipper Zero USB adapter in firmware/flipper/kontrolator/usb_hid_kvm.c and
+usb_hid_kvm.h adapts furi_hal_usb_hid.c from Flipper Zero firmware by
+Flipper Devices and contributors. See firmware/flipper/LICENSE-GPL-3.0.
+https://github.com/flipperdevices/flipperzero-firmware

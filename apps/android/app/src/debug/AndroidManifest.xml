@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug builds only: a scripted benchmark drive, triggered over adb, so a
+     hardware test on the far end can be correlated with send-side timestamps.
+     Never in release — the receiver would be an unauthenticated input path. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity
+            android:name=".bench.CameraCheckActivity"
+            android:exported="true"
+            android:permission="android.permission.DUMP"
+            android:excludeFromRecents="true"
+            android:screenOrientation="sensorLandscape" />
+        <receiver
+            android:name=".bench.BenchReceiver"
+            android:permission="android.permission.DUMP"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="am.resonator.kontrolator.BENCH" />
+                <action android:name="am.resonator.kontrolator.PROBE" />
+            </intent-filter>
+        </receiver>
+        <receiver android:name=".bench.RigReceiver" android:exported="true"
+            android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="am.resonator.kontrolator.RIG" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

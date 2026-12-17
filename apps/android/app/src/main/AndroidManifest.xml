@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Legacy Bluetooth permissions, dead above API 30. -->
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+    <!-- BLE scanning below API 31 is location-gated by the platform; requested at
+         runtime only when the operator picks the BLE-to-Pi transport. -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" android:maxSdkVersion="30" />
+
+    <!-- API 31+ split: SCAN finds the Pi bridge, CONNECT talks to it and to the
+         HID host, ADVERTISE makes the phone discoverable so a target can pair
+         with it in phone-as-keyboard mode. The scan is for the kontrolator
+         service UUID only — never to infer location. -->
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_SCAN"
+        android:usesPermissionFlags="neverForLocation" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE" />
+
+    <!-- The camera is the video feed: the operator points the phone at the
+         target's monitor. A live preview, plus one JPEG still per assistant
+         step (FrameCapture: long edge up to 1568 px, ~150 KB), held in memory
+         only and sent to the planner for that step; nothing is written to disk.
+         See kontrolator.com/privacy. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <!-- The resonator pilotator node (QUIC via its relay) and, when the person
+         selects one on the Model screen, a model API over HTTPS. Plain http://
+         model endpoints are refused in code (JvmHttp). -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Phone-as-keyboard mode holds a foreground service while a host is
+         connected: dropping the HID link kills the target's only keyboard, so the
+         process must not be killed casually when the screen goes off. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- The pilotator listens: push-to-talk and hands-free instructions go
+         through the on-device speech recogniser. Requested when the mic is
+         first tapped, never at launch. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <!-- Package visibility (API 30+): the speech recogniser and TTS engine
+         are other apps' services. -->
+    <queries>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
+    <uses-feature android:name="android.hardware.bluetooth_le" android:required="false" />
+    <!-- Implied by the legacy (≤ API 30) fine-location permission; the app never
+         uses location, so devices without it must not be filtered out. -->
+    <uses-feature android:name="android.hardware.location" android:required="false" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+
+    <application
+        android:name=".KontrolatorApplication"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Kontrolator">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
+            android:windowSoftInputMode="adjustResize"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Keeps the process (and with it the HID registration and connection)
+             alive while this phone is somebody's keyboard. connectedDevice is the
+             type Android reserves for exactly this. -->
+        <service
+            android:name=".hid.HidDeviceService"
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice" />
+    </application>
+</manifest>

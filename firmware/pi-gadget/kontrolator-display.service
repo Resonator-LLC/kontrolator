@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (C) 2026 Resonator LLC and contributors.
+[Unit]
+Description=kontrolator status display (2.13" e-paper)
+# Deliberately ordered right after sysinit rather than after the network: the
+# card renders fine without an address and appears many seconds sooner.
+After=sysinit.target kontrolator-gadgetd.service
+Wants=kontrolator-gadgetd.service
+# Rate limits belong to the unit, not the service: systemd ignores them under
+# [Service] and only says so in the journal.
+StartLimitIntervalSec=120
+StartLimitBurst=3
+
+[Service]
+ExecStart=/usr/bin/python3 /usr/local/bin/kontrolator_display.py --interval 20
+# The program exits 0 when no panel is fitted, so on-failure means a Pi without
+# the optional HAT starts this once and stops, instead of restarting forever.
+Restart=on-failure
+RestartSec=5
+# E-paper holds its image with no power, so the last thing written before
+# shutdown is what the panel shows while unplugged AND at the instant power
+# returns. Leaving "booting" there makes the next power-on look instant.
+ExecStopPost=/usr/bin/python3 /usr/local/bin/kontrolator_splash.py /opt/kontrolator/splash-booting.bin
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,100 @@
+name: Kontrolator
+
+options:
+  bundleIdPrefix: net.rahar.kontrolator
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+
+configs:
+  Debug: debug
+  Release: release
+
+# Signing lives in Local.xcconfig (gitignored) so the team id never lands in the
+# repo and a second machine can build with its own account.
+configFiles:
+  Debug: Local.xcconfig
+  Release: Local.xcconfig
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    TARGETED_DEVICE_FAMILY: "1" # iPhone only in v1
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    SWIFT_STRICT_CONCURRENCY: complete
+    # Every target signs, including the test bundles when they run on a device.
+    DEVELOPMENT_TEAM: $(KONTROLATOR_DEVELOPMENT_TEAM)
+    CODE_SIGN_STYLE: Automatic
+
+targets:
+  Kontrolator:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: net.rahar.kontrolator
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Kontrolator
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIStatusBarStyle: UIStatusBarStyleLightContent
+        # The camera IS the video feed (Amendment 3, "point & control").
+        INFOPLIST_KEY_NSCameraUsageDescription: >-
+          Kontrolator shows the target machine's screen through the camera while you
+          control it.
+        # Amendment 4: BLE is the product link to the bridge.
+        INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription: >-
+          Kontrolator connects to your kontrolator bridge over Bluetooth to send
+          keyboard and mouse input.
+        # Local network: the TCP transport, kept for development.
+        INFOPLIST_KEY_NSLocalNetworkUsageDescription: >-
+          Kontrolator sends keyboard and mouse input to the bridge on your local
+          network.
+        # Landscape matters — the operator holds the phone up to a monitor.
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: >-
+          UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft
+          UIInterfaceOrientationLandscapeRight
+
+  KontrolatorTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: Kontrolator
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: net.rahar.kontrolator.tests
+        GENERATE_INFOPLIST_FILE: YES
+
+  KontrolatorUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: UITests
+    dependencies:
+      - target: Kontrolator
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: net.rahar.kontrolator.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Kontrolator
+
+schemes:
+  Kontrolator:
+    build:
+      targets:
+        Kontrolator: all
+        KontrolatorTests: [test]
+        KontrolatorUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - KontrolatorTests
+        - KontrolatorUITests

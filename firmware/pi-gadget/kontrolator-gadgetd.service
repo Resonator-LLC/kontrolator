@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (C) 2026 Resonator LLC and contributors.
+[Unit]
+Description=kontrolator pi-gadget bridge daemon (CH9329 frames over TCP -> /dev/hidg*)
+Requires=kontrolator-gadget.service
+After=kontrolator-gadget.service
+# No network-online dependency on purpose: the daemon binds 0.0.0.0 and serves
+# USB and Bluetooth regardless, so waiting for Wi-Fi association delayed the
+# bridge by ~35 s for nothing.
+
+[Service]
+ExecStart=/usr/bin/python3 /usr/local/bin/kontrolator_gadgetd.py --port 8329
+# Boot progress on the panel: bridge listening.
+ExecStartPost=-/usr/bin/python3 /usr/local/bin/kontrolator_splash.py /opt/kontrolator/splash-bridge.bin
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

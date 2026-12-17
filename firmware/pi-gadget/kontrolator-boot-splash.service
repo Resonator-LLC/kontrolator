@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (C) 2026 Resonator LLC and contributors.
+[Unit]
+Description=kontrolator boot splash (e-paper)
+# Fallback for an unclean power loss, where the panel still holds the old status
+# card. On a clean shutdown the panel already reads "booting" and this changes
+# nothing visible. Ordered as early as the SPI device nodes allow.
+DefaultDependencies=no
+After=sysinit.target
+ConditionPathExists=/opt/kontrolator/splash-booting.bin
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/bin/kontrolator_splash.py /opt/kontrolator/splash-booting.bin
+TimeoutStartSec=30
+# Skipping the splash on a Pi with no panel is a success, not a failure.
+SuccessExitStatus=0
+
+[Install]
+WantedBy=sysinit.target
