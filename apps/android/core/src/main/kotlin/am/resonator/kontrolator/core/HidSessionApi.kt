@@ -31,7 +31,7 @@ enum class HidAvailability(val problem: String?) {
     UNKNOWN(null),
     READY(null),
     POWERED_OFF("Bluetooth is off. Turn it on in Settings."),
-    UNAUTHORIZED("kontrolator is not allowed to use Bluetooth. Grant the permission."),
+    UNAUTHORIZED("Kontrolator is not allowed to use Bluetooth. Grant the permission."),
     /** The OEM stack does not offer the HID device role, or refused registration. */
     UNSUPPORTED("This phone's Bluetooth stack does not offer HID device mode."),
 }

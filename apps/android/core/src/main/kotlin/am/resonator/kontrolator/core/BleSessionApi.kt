@@ -42,7 +42,7 @@ enum class BleAvailability(val problem: String?) {
     UNKNOWN(null),
     READY(null),
     POWERED_OFF("Bluetooth is off. Turn it on in Settings."),
-    UNAUTHORIZED("kontrolator is not allowed to use Bluetooth. Grant the permission."),
+    UNAUTHORIZED("Kontrolator is not allowed to use Bluetooth. Grant the permission."),
     UNSUPPORTED("This device has no Bluetooth LE."),
 }
 

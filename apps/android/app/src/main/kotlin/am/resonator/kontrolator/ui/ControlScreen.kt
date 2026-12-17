@@ -216,7 +216,7 @@ fun ControlScreen(
             ) {
                 Text("Camera access is off", style = MaterialTheme.typography.titleMedium, color = Color.White)
                 Text(
-                    "kontrolator shows the target's screen through the camera. Input still works without it.",
+                    "Kontrolator shows the target's screen through the camera. Input still works without it.",
                     style = MaterialTheme.typography.bodySmall,
                     color = Color.White.copy(alpha = 0.7f),
                 )

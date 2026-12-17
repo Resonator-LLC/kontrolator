@@ -3,7 +3,7 @@
 //
 //  HostedClient.kt
 //
-//  The wallet side of kontrolator AI: the three
+//  The wallet side of Kontrolator AI: the three
 //  calls that are not a model call. Plain HTTPS, the device secret as the
 //  key, one JSON object each way — billing's own rows, passed through by the
 //  gateway, decoded in core (Wallet.kt). The model call itself goes through
@@ -82,11 +82,11 @@ class HostedClient(
                     // the gateway's errors wear Anthropic's shape: {type: error, error: {type, message}}
                     val error = root?.get("error") as? JsonObject
                     val message = (error?.get("message") as? JsonPrimitive)?.contentOrNull
-                        ?: "kontrolator AI answered HTTP $code."
+                        ?: "Kontrolator AI answered HTTP $code."
                     val kind = (error?.get("type") as? JsonPrimitive)?.contentOrNull
                     throw GatewayError(message, kind, code)
                 }
-                root ?: throw IllegalStateException("kontrolator AI did not answer with JSON.")
+                root ?: throw IllegalStateException("Kontrolator AI did not answer with JSON.")
             } finally {
                 connection.disconnect()
             }
@@ -101,12 +101,12 @@ class HostedClient(
     }
 
     private fun describe(e: Throwable): String = when (e) {
-        is GatewayError, is IllegalStateException -> e.message ?: "kontrolator AI did not answer."
-        else -> "Could not reach kontrolator AI (${e.javaClass.simpleName})."
+        is GatewayError, is IllegalStateException -> e.message ?: "Kontrolator AI did not answer."
+        else -> "Could not reach Kontrolator AI (${e.javaClass.simpleName})."
     }
 
     private fun rowError(row: JsonObject, fallback: String): String =
-        (row["error"] as? JsonPrimitive)?.contentOrNull?.takeIf { it.isNotBlank() }?.let { "kontrolator AI: $it" } ?: fallback
+        (row["error"] as? JsonPrimitive)?.contentOrNull?.takeIf { it.isNotBlank() }?.let { "Kontrolator AI: $it" } ?: fallback
 
     /** A non-2xx answer from the gateway, with the error type it named. */
     class GatewayError(message: String, val kind: String?, val status: Int) : RuntimeException(message)

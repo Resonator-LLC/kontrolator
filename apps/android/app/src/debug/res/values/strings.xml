@@ -3,5 +3,5 @@
      so the launcher shows two identical icons. Name this one, or somebody taps
      the wrong app and reports a bug against the wrong build. -->
 <resources>
-    <string name="app_name">kontrolator dbg</string>
+    <string name="app_name">Kontrolator dbg</string>
 </resources>

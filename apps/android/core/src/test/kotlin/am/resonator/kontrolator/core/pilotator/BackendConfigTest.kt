@@ -14,6 +14,18 @@ class BackendConfigTest {
     private val https = BackendConfig.Https("h1", "Claude", BackendConfig.Style.ANTHROPIC, "https://api.anthropic.com", "claude-opus-5")
 
     @Test
+    fun builtInDisplayNameUpdatesWithoutRenamingOtherModels() {
+        val settings = BackendConfig.Settings.parse(
+            """{"selected":"built-in","backends":[
+                {"kind":"hosted","id":"built-in","name":"kontrolator AI"},
+                {"kind":"hosted","id":"other","name":"My model"}
+            ]}""",
+        )
+        assertEquals("Kontrolator AI", settings.backends.first().name)
+        assertEquals("My model", settings.backends.last().name)
+    }
+
+    @Test
     fun nothingStoredMeansTheBuiltInHostedModel() {
         val settings = BackendConfig.Settings.parse(null)
         val builtIn = settings.selected as BackendConfig.Hosted

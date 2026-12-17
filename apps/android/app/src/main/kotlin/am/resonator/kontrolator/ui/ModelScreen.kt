@@ -116,7 +116,7 @@ fun ModelScreen(container: AppContainer, onClose: () -> Unit) {
             Column(Modifier.weight(1f)) {
                 Text("Model", style = MaterialTheme.typography.headlineSmall)
                 Text(
-                    "Who answers the pilotator: kontrolator AI, paid in turns, or any model you reach over HTTPS with your own key.",
+                    "Who answers the pilotator: Kontrolator AI, paid in turns, or any model you reach over HTTPS with your own key.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -137,7 +137,7 @@ fun ModelScreen(container: AppContainer, onClose: () -> Unit) {
             )
         }
 
-        // MARK: kontrolator AI
+        // MARK: Kontrolator AI
         SectionTitle("Hosted")
         Text(
             "The phone plans on its own and sends photos of the target's screen to kontrolator.com, which asks the model. " +

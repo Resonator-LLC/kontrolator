@@ -78,7 +78,7 @@ class Prefs(private val context: Context) {
         val port: String,
         val bleBridge: String?,
         val hidHost: String?,
-        /** What kontrolator is looking at — the skill the pilotator plans with. */
+        /** What Kontrolator is looking at — the skill the pilotator plans with. */
         val pilotatorScreen: String,
     )
 

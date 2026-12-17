@@ -108,7 +108,7 @@ sealed class BackendConfig {
 
     companion object {
         const val BUILT_IN_ID = "built-in"
-        const val BUILT_IN_NAME = "kontrolator AI"
+        const val BUILT_IN_NAME = "Kontrolator AI"
 
         private fun fromJsonObject(o: JsonObject): BackendConfig? {
             fun s(key: String) = (o[key] as? JsonPrimitive)?.contentOrNull
@@ -116,8 +116,7 @@ sealed class BackendConfig {
             val name = s("name").orEmpty()
             return when (s("kind")) {
                 // "resonator": the 0.4.x built-in node, now the hosted model; its old name goes too
-                "hosted" -> Hosted(id, name)
-                "resonator" -> Hosted(id, if (id == BUILT_IN_ID) BUILT_IN_NAME else name)
+                "hosted", "resonator" -> Hosted(id, if (id == BUILT_IN_ID) BUILT_IN_NAME else name)
                 "https" -> Https(
                     id = id,
                     name = name,

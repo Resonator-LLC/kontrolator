@@ -3,7 +3,7 @@
 //
 //  PromptsSheet.kt
 //
-//  What kontrolator is looking at, and the exact prompt the pilotator will use.
+//  What Kontrolator is looking at, and the exact prompt the pilotator will use.
 //
 //  The prompts are skills stored as RDF in the pilotator's resonator node
 //  (docs/skills/kontrolator-skills.ttl is the seed). This sheet fetches them
@@ -101,7 +101,7 @@ fun PromptsSheet(
             Column(Modifier.weight(1f)) {
                 Text("Prompts", color = Color.White, style = MaterialTheme.typography.titleLarge)
                 Text(
-                    "What kontrolator is looking at decides the prompt the pilotator uses. " +
+                    "What Kontrolator is looking at decides the prompt the pilotator uses. " +
                         "The text below is exactly what it is sent.",
                     color = Color.White.copy(alpha = 0.6f),
                     style = MaterialTheme.typography.bodySmall,

@@ -332,7 +332,7 @@ class GattBleSession(private val context: Context) : BleSessionApi {
                 }
                 val service = g.getService(SERVICE)
                 if (service == null) {
-                    listener?.sessionFailed("That device does not serve the kontrolator control service")
+                    listener?.sessionFailed("That device does not serve the Kontrolator control service")
                     return@post
                 }
                 val framesChar = service.getCharacteristic(FRAMES)

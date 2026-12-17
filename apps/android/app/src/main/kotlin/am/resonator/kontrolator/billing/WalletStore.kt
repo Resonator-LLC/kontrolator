@@ -38,7 +38,7 @@ import kotlinx.coroutines.sync.withLock
 
 class WalletStore(
     private val backend: () -> PilotatorBackend,
-    /** kontrolator AI's wallet calls (wallet, products, redeem), over HTTPS with the device secret. */
+    /** Kontrolator AI's wallet calls (wallet, products, redeem), over HTTPS with the device secret. */
     private val client: HostedClient,
     private val billing: PlayBilling,
     private val scope: CoroutineScope,
@@ -71,7 +71,7 @@ class WalletStore(
     val outOfTurns: StateFlow<Boolean> = outOfTurnsFlow
 
     private val loadError = MutableStateFlow<String?>(null)
-    /** Why the wallet itself could not be read (kontrolator AI or billing unreachable). */
+    /** Why the wallet itself could not be read (Kontrolator AI or billing unreachable). */
     val walletError: StateFlow<String?> = loadError
 
     /** Play's product objects by SKU, needed to launch a purchase. */
@@ -136,7 +136,7 @@ class WalletStore(
         outOfTurnsFlow.value = false
     }
 
-    /** Asks kontrolator AI for the wallet (the first call makes it, with the starter turns). */
+    /** Asks Kontrolator AI for the wallet (the first call makes it, with the starter turns). */
     suspend fun refresh(): Result<WalletInfo> {
         if (backend() !is HostedBackend) return Result.failure(IllegalStateException("The selected model has no wallet."))
         return client.wallet()
@@ -176,7 +176,7 @@ class WalletStore(
                     loadPacks()
                     restore(announceNothing = false)
                 } else {
-                    packsFlow.value = WalletFlow.Packs.ServiceUnreachable(loadError.value ?: "Could not reach kontrolator AI.")
+                    packsFlow.value = WalletFlow.Packs.ServiceUnreachable(loadError.value ?: "Could not reach Kontrolator AI.")
                 }
             } finally {
                 busyFlow.value = false
@@ -219,7 +219,7 @@ class WalletStore(
             val code = infoFlow.value?.code ?: refresh().getOrNull()?.code
             if (code == null) {
                 buyingFlow.value = null
-                messageFlow.value = "Couldn't read your wallet from kontrolator AI, so nothing was bought. ${loadError.value.orEmpty()}".trim()
+                messageFlow.value = "Couldn't read your wallet from Kontrolator AI, so nothing was bought. ${loadError.value.orEmpty()}".trim()
                 return@launch
             }
             val product = details[sku]
@@ -240,7 +240,7 @@ class WalletStore(
      * Called whenever the app comes to the front. Play requires purchases to be
      * handled even if they completed while the app was not running (a pending
      * card payment that cleared, a crash between buying and consuming). Asks
-     * Play first, and touches kontrolator AI only if there is something to redeem.
+     * Play first, and touches Kontrolator AI only if there is something to redeem.
      */
     fun onAppResumed() {
         scope.launch {
@@ -284,7 +284,7 @@ class WalletStore(
             )
             val outcome = WalletFlow.beforeRedeem(flowPurchase) ?: run {
                 val redeem = if (backend() !is HostedBackend) {
-                    Result.failure(IllegalStateException("select kontrolator AI to add this purchase"))
+                    Result.failure(IllegalStateException("select Kontrolator AI to add this purchase"))
                 } else {
                     client.redeem(PlayBilling.CHANNEL, flowPurchase.sku!!, flowPurchase.token)
                 }

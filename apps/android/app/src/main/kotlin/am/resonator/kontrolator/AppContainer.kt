@@ -174,7 +174,7 @@ class AppContainer(private val application: Application) {
     }
 
     /**
-     * What kontrolator is looking at: the key of the skill the pilotator plans
+     * What Kontrolator is looking at: the key of the skill the pilotator plans
      * with, sent as target.os_hint on every request. Held here rather than
      * synced from a screen, so it survives whichever screen is up — a value
      * that silently reset to "unknown" would quietly swap the prompt.

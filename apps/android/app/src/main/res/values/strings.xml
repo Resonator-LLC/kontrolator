@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">kontrolator</string>
+    <string name="app_name">Kontrolator</string>
     <string name="hid_service_channel">Bluetooth keyboard mode</string>
     <string name="hid_service_title">Acting as a Bluetooth keyboard</string>
     <string name="hid_service_text">A host is connected to this phone\'s keyboard and trackpad.</string>
