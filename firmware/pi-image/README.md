@@ -1,4 +1,4 @@
-# kontrolator tentacle image
+# Kontrolator tentacle image
 
 A flashable Raspberry Pi image that boots straight into the tentacle: USB HID
 gadget up, bridge daemon listening, Bluetooth advertising, no manual steps.

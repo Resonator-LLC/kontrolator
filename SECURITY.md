@@ -7,7 +7,7 @@ affected component, revision, impact and steps to reproduce on a system you
 control. Remove API keys, wallet or pairing codes, network credentials and
 sensitive screen content. Keep exploit details out of public issues.
 
-## Connecting a computer
+## Connecting a device
 
 A connected phone or bridge can send real keyboard and mouse input.
 Only use equipment you have permission to control.
@@ -23,8 +23,8 @@ Only use equipment you have permission to control.
 
 ## Camera and assistant
 
-Manual control needs no model request. The Android assistant sends a screen
-image and instruction to the selected provider. Close sensitive windows,
+The Kontrolator AI assistant sends a screen image and your instruction
+to the selected provider. Close sensitive windows,
 check the frame and review proposed actions. Hands-free mode can execute
 low-risk actions automatically. Stay present and stop if the target changes
-unexpectedly.
+unexpectedly. Manual control needs no model request.

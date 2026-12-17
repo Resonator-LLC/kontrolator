@@ -72,8 +72,8 @@ Measured on the bridge, both transports:
 | Wired, modifier held, 1 s keepalives for 6 s | Never released, as intended |
 | Bluetooth, modifier held, link cancelled | Released 3 s after the drop, not 20 s |
 
-The client half of the contract, the one-second refresh while anything is held,
-belongs to the phone app and is queued with the iOS work.
+The phone app is responsible for sending a refresh every second while
+a key or button is held.
 
 ## Dropped-report defect and fix (Addendum C.5, 2026-09-05)
 

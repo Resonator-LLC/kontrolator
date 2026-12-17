@@ -1,11 +1,10 @@
-# kontrolator for iPhone
+# Swift prototype
 
-Use an iPhone running iOS 17 or later with a [USB tentacle](../../firmware/README.md).
-The iPhone shows the screen through its camera and sends keys and pointer
-movement to the bridge over Bluetooth LE. Direct phone-as-keyboard pairing
-and the assistant are currently [Android features](../android/README.md).
+Kontrolator is available on [Android](../android/README.md). There is no
+iPhone version. This directory preserves experimental Bluetooth, camera
+and input code for reference. It has no working AI assistant.
 
-## Build on macOS
+## Prototype development on macOS
 
 Use Xcode 26 and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
 Run the following from the repository root.
@@ -23,7 +22,7 @@ available bundle ID for your signing team in [project.yml](project.yml).
 Regenerate the project after changing the specification or moving files.
 Git ignores local signing settings and the generated Xcode project.
 
-## Connect over Bluetooth
+## Testing the prototype on hardware
 
 1. Plug the bridge into the target computer using a USB data cable.
    Check the [bridge security notes](../../SECURITY.md) first.
@@ -34,7 +33,7 @@ Git ignores local signing settings and the generated Xcode project.
 4. Use the keyboard button to type. Tap a modifier to latch it and tap
    again to release. The raised-hand button releases all held input.
 
-## Tests
+## Simulator tests
 
 From `apps/ios`, choose an installed simulator and run the test scheme.
 

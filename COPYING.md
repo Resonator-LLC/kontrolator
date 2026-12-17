@@ -2,7 +2,7 @@
 
 Copyright 2026 Resonator LLC and contributors.
 
-The original Android, iOS and firmware code and build scripts use the
+The original Android app, Swift prototype, firmware and build scripts use the
 [Apache License, Version 2.0](LICENSE). See [NOTICE](NOTICE) for attribution
 and [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution process.
 Use `SPDX-License-Identifier: Apache-2.0` in new project-owned source files.
@@ -31,10 +31,10 @@ license and notice in `/usr/share/doc/kontrolator/`.
 
 ## Brand assets
 
-Resonator LLC reserves all rights to the kontrolator logos and app icons.
+Resonator LLC reserves all rights to the Kontrolator logos and app icons.
 These assets are excluded from the software license and provided to reproduce
 the official build. They include the README logo, Android launcher icons,
-iOS app icons, the Flipper app icon and logo artwork in `firmware/pi-gadget/assets/`.
+prototype app icons, the Flipper app icon and logo artwork in `firmware/pi-gadget/assets/`.
 
 See [TRADEMARKS.md](TRADEMARKS.md) for use of the names, logos and app
 identifiers when distributing a build.

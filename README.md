@@ -1,8 +1,8 @@
 <p align="center">
   <img src="docs/assets/kontrolator.png" width="116" height="116" alt="">
 </p>
-<h1 align="center">kontrolator</h1>
-<p align="center"><strong>Use your phone as a keyboard and trackpad for a nearby screen.</strong></p>
+<h1 align="center">Kontrolator</h1>
+<p align="center"><strong>An AI assistant that controls any device your Android phone can see and connect to.</strong></p>
 <p align="center">
   <strong><a href="https://groups.google.com/g/kontrolator-testers">Join the Android testing group</a>
   &nbsp;→&nbsp; <a href="https://play.google.com/apps/testing/am.resonator.kontrolator">Become a tester on Google Play</a></strong><br>
@@ -12,60 +12,66 @@
 <p align="center">
   <a href="https://kontrolator.com/testing">Testing guide</a> ·
   <a href="apps/android/README.md">Android</a> ·
-  <a href="apps/ios/README.md">iPhone</a> ·
   <a href="firmware/README.md">Firmware</a> ·
   <a href="docs/ble-protocol.md">Protocol</a> ·
   <a href="CONTRIBUTING.md">Contribute</a>
 </p>
 
-Point the camera at a monitor, move the cursor on the live view and type
-from your phone. The computer sees a standard Bluetooth or USB input device.
-You can leave its software and network settings alone.
+Point your phone’s camera at the screen, connect over **Bluetooth** or
+through a **USB tentacle**, and tell Kontrolator what you want done.
 
-## Choose a connection
+> “Open display settings and tell me the current resolution. Leave it unchanged.”
 
-| What you have | How it connects | Start here |
+Kontrolator reads the screen through the camera, sends keystrokes and
+clicks to the device, then looks again to see what changed. It can use
+that new view to decide what to do next. The device just needs to accept
+the relevant keyboard or mouse input. There’s nothing to install on it.
+
+## Give the assistant a task
+
+1. **Connect your device.** Install the Android test build above or
+   [build from source](apps/android/README.md#build-from-source).
+   [Pair directly](apps/android/README.md#pair-directly) or
+   [connect a tentacle](apps/android/README.md#connect-a-tentacle).
+2. **Show Kontrolator the screen.** Keep the whole display in view and
+   the text legible. Your selected model receives your instruction and
+   a still image, so keep private information out of frame.
+3. **Say or type what you want.** In snap mode, review the first step
+   and tap **Run**. Kontrolator can continue as the screen changes.
+   Higher-risk actions require confirmation. Tap **Stop** to interrupt.
+
+Choose the hosted AI or bring your own model key under **Model**.
+The [Android guide](apps/android/README.md#assistant) covers hands-free
+control, camera setup and model costs.
+
+## How Kontrolator reaches the device
+
+| Connection | What you need | Setup |
 | --- | --- | --- |
-| Android 9+ and a computer that accepts a Bluetooth keyboard | The phone acts as a Bluetooth keyboard and mouse. Requires the Android HID device profile. | [Pair directly](apps/android/README.md#pair-directly) |
-| Android 9+ or iOS 17+ and a computer with USB | A Raspberry Pi Zero 2 W receives input over Bluetooth LE and sends it over USB. We call this bridge a **tentacle**. | [Build a USB tentacle](firmware/pi-image/README.md) |
-| A Flipper Zero for experimenting | The Flipper bridges Bluetooth LE to USB. The Android assistant uses keyboard actions only on this link. | [Build the Flipper app](firmware/flipper/kontrolator/README.md) |
+| Direct Bluetooth | An Android 9+ phone with the Bluetooth HID device profile and a target that accepts Bluetooth input | [Pair the phone](apps/android/README.md#pair-directly) |
+| USB tentacle | A Raspberry Pi Zero 2 W and a target that accepts a USB keyboard and mouse | [Build the bridge](firmware/pi-image/README.md) |
+| Flipper Zero | A Flipper connected to the target over USB. The assistant uses keyboard actions only on this experimental link. | [Build the Flipper app](firmware/flipper/kontrolator/README.md) |
+
+A **tentacle** receives the assistant’s actions from the phone over
+Bluetooth LE and delivers them to the target over USB.
 
 > [!IMPORTANT]
-> Use a bridge in trusted surroundings and unplug it when finished.
-> Nearby devices can send input through the bridge's unpaired Bluetooth LE
+> Use a tentacle in trusted surroundings and unplug it when finished.
+> Nearby devices can send input through its unpaired Bluetooth LE
 > control service. [Read the security notes](SECURITY.md) before connecting.
 
-## Your first connection
+## Take over manually
 
-**Android without a bridge** — install the test build above or
-[build from source](apps/android/README.md#build-from-source). In **Devices**,
-tap **Make discoverable**. Open Bluetooth settings on the computer and pair
-with the phone.
-
-**Android or iPhone with a bridge** — connect a tentacle to the computer
-with a USB data cable. Tap **Scan** on Android or select the bridge under
-**Bridges** in the [iPhone app](apps/ios/README.md).
-
-Open an empty document on the computer and point the camera at the screen.
-Drag a finger across the view to move the pointer. Tap to click, tap with
-two fingers to right-click or drag with two fingers to scroll. Open the
-keyboard and type a few words.
-
-## Optional Android assistant
-
-Manual control works without a model or API key. To try the assistant,
-choose a provider under **Model** and ask a question about the screen.
-The phone sends your instruction and a still image to the selected service.
-Keep sensitive content out of frame. The [Android guide](apps/android/README.md#assistant)
-explains provider choices and when actions need approval.
+You can also use the camera view as a trackpad and type from your phone.
+[Manual controls](apps/android/README.md#manual-controls) work without
+a model request.
 
 ## Inside the repository
 
 | Directory | What lives there |
 | --- | --- |
-| [apps/android/app](apps/android/app/) | Camera, touch controls, Bluetooth and assistant UI |
-| [apps/android/core](apps/android/core/) | Kotlin codecs, connection state, input coordination, planning and JVM tests |
-| [apps/ios](apps/ios/) | Swift app, XcodeGen project and tests |
+| [apps/android/app](apps/android/app/) | Assistant UI, camera capture, Bluetooth and manual controls |
+| [apps/android/core](apps/android/core/) | Task planning, action checks, input coordination, codecs and JVM tests |
 | [firmware](firmware/README.md) | Bridge implementations and the Raspberry Pi image builder |
 | [docs](docs/ble-protocol.md) | Frame format, HID reports, capability flags and test vectors |
 

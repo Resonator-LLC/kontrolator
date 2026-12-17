@@ -116,15 +116,14 @@ TCP endpoint on port 8329 share the same frame parser and HID devices.
 - Advertised name: `kontrolator-<last 2 MAC bytes>`; service UUID in adv payload
   (centrals scan-filter on it).
 - Frames carry the same bytes as TCP. Send 1..n complete CH9329 frames per
-  write, ≤ MTU−3, no fragmentation across writes. Centrals request the largest MTU
-  (iOS negotiates ~185+ automatically).
+  write, ≤ MTU−3, no fragmentation across writes. Use the negotiated MTU.
 - **GET_INFO over BLE**: answered on the Responses characteristic with the same
   bytes as TCP (`57 AB 00 81 08 30 …`) — a central's existing response parser
   reuses unchanged. RESET ack likewise. Subscribe to Responses before probing.
 - Ordinary control writes do not require pairing. Configuration has separate
   requirements in G. The same daemon serves both transports.
 
-### Addendum C.1 — hard requirements for the Pi's BLE side (from the iOS central, ratified)
+### Addendum C.1 — Pi BLE requirements
 1. Service UUID advertised in the advertisement itself (LEAdvertisement1 ServiceUUIDs), not just the GATT table.
 2. LocalName "kontrolator-XXXX" in the advertisement.
 3. All three characteristics present (frames WNR+write, status read+notify, responses notify).
@@ -238,7 +237,7 @@ Android's `BluetoothHidDevice`; not HOGP) and the target pairs with the phone
 as it would with any keyboard+mouse. Everything above the link seam is
 unchanged — the input coordinator still emits CH9329 frames, and this link
 decodes them back into the HID reports they carry (`HidReportDecoder`) instead
-of sending CH9329 bytes over the air. iOS uses the bridge path.
+of sending CH9329 bytes over the air.
 
 ### Identity (SDP record)
 
@@ -350,7 +349,7 @@ iOS/iPadOS handling of ID 3 is untested.
   Mouse", keyboard and pointer verified. This is also why the report map is a
   pairing-time commitment (see ID 3 above). Same class of caveat as Addendum E's
   GATT cache: **re-pair after any report-map change.**
-- **iPhone:** pairs from Settings → Bluetooth; keyboard works at once. The
+- **iPhone as the target:** pairs from Settings → Bluetooth; keyboard works at once. The
   pointer works only with AssistiveTouch enabled (iOS policy: no pointer
   without it) — a "no mouse on iPhone" report is expected behaviour, not a bug.
 - Pair-confirmation dialog on the phone: the *Pair* button sits below the fold
@@ -364,8 +363,8 @@ iOS/iPadOS handling of ID 3 is untested.
 ## Addendum G — Pi settings
 
 The [Pi implementation](../firmware/pi-gadget/kontrolator_gadgetd.py)
-uses encrypted GATT characteristics. The Android and iOS control paths
-do not need these characteristics. A settings UI is separate work.
+uses encrypted GATT characteristics. The Android control path does
+not need these characteristics. A settings UI is separate work.
 
 | Characteristic | UUID | Operation |
 |---|---|---|

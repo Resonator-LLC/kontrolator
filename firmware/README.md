@@ -1,8 +1,9 @@
 # USB tentacles
 
-A tentacle receives input from the phone over Bluetooth LE and presents
-a USB keyboard and mouse to the computer. Choose a bridge that matches
-your hardware.
+A USB tentacle lets the Kontrolator AI assistant control a device that
+accepts a wired keyboard or mouse. The Android phone sees the screen
+through its camera and sends the assistant’s actions to the tentacle
+over Bluetooth LE. The tentacle delivers them to the device over USB.
 
 | Hardware | Where to start | Status |
 | --- | --- | --- |
@@ -15,8 +16,8 @@ your hardware.
 1. Write the verified image to a microSD card and insert it in the Pi.
 2. Connect the port marked **USB** to a test computer with a data cable.
    The **PWR IN** port supplies power only.
-3. Select the bridge in the [Android](../apps/android/README.md) or
-   [iPhone](../apps/ios/README.md) app. Confirm that the target is connected.
+3. Tap **Scan** in [Kontrolator for Android](../apps/android/README.md#connect-a-tentacle),
+   select the bridge and confirm the target is connected.
 4. In an empty document, test a key, cursor movement and a click separately.
    Unplug the bridge when finished. Bluetooth input is unpaired. Read the
    [security notes](../SECURITY.md) before using it around other devices.

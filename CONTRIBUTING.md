@@ -1,10 +1,13 @@
-# Contributing to kontrolator
+# Contributing to Kontrolator
 
 Bug reports, fixes, tests and documentation are welcome. For security
 issues, use the [private reporting channel](SECURITY.md#report-a-vulnerability).
 
 ## Find a starting point
 
+- **Assistant behavior** — describe the request, what the camera could see,
+  the proposed actions and the result on the device. Include the model,
+  connection type and whether you used snap or hands-free mode.
 - **Connection or input bug** — include the phone model and OS, target OS,
   app revision, connection type and bridge firmware version. Describe
   what you saw on the target and what you expected.
@@ -24,7 +27,6 @@ repository root.
 | Area | Check |
 | --- | --- |
 | [Android](apps/android/README.md) | `(cd apps/android && ./gradlew :core:test :app:assembleDebug)` |
-| [iOS](apps/ios/README.md) | Generate the Xcode project and run the Kontrolator scheme's tests on an iPhone simulator. |
 | [Pi bridge](firmware/pi-gadget/README.md) | `python3 -m compileall -q firmware/pi-gadget firmware/pi-image` and `bash -n firmware/pi-image/build.sh` check syntax. Validate USB and Bluetooth on hardware. |
 | [Pi image](firmware/pi-image/README.md) | Use the manual **Tentacle image** workflow or build locally and verify the checksum. |
 

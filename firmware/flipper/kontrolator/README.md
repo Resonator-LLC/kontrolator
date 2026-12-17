@@ -1,6 +1,6 @@
-# kontrolator bridge for Flipper Zero
+# Kontrolator bridge for Flipper Zero
 
-Phone --BLE--> Flipper --USB--> target. The Flipper serves the kontrolator control
+Phone --BLE--> Flipper --USB--> target. The Flipper serves the Kontrolator control
 GATT service ([bridge protocol](../../../docs/ble-protocol.md#flipper), Addenda C and D) and appears to the machine on
 its USB port as the same keyboard + mouse + absolute pointer the Pi gadget presents.
 
